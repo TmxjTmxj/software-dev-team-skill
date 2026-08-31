@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  integrity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify skill pack integrity
+        run: |
+          set -e
+          echo "Checking required files..."
+          test -f README.md && echo "  README.md ok"
+          test -f SKILL.md && echo "  SKILL.md ok"
+          test -f LICENSE && echo "  LICENSE ok"
+          echo "Checking agent role docs..."
+          for f in software-product-manager software-architect software-engineer software-qa-engineer; do
+            test -f "agents/$f.md" && echo "  agents/$f.md ok"
+          done
+          echo "Checking reference docs..."
+          test -d references && echo "  references/ ok"
+          echo "All integrity checks passed."
